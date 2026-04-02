@@ -1,4 +1,4 @@
-package com.kyvion.identity_provider.presentation;
+package com.kyvion.identity_provider.presentation.controller;
 
 import com.kyvion.identity_provider.application.context.NotificationContext;
 import com.kyvion.identity_provider.application.dto.ApiResponseDto;
