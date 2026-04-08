@@ -19,6 +19,9 @@ public class JwtServiceImpl extends BaseService implements JwtService {
     @Value("${api.security.token.secret}")
     private String secretKey;
 
+    @Value("${spring.profiles.active}")
+    public String environment;
+
     public JwtServiceImpl(NotificationContext notificationContext) {
         super(notificationContext);
     }
@@ -42,6 +45,15 @@ public class JwtServiceImpl extends BaseService implements JwtService {
     }
 
     private Date generateExpirationDate() {
+        if (this.environment.equals("dev")) {
+            return Date.from(
+                    LocalDateTime.now()
+                            .plusHours(6)
+                            .atZone(ZoneId.systemDefault())
+                            .toInstant()
+            );
+        }
+
         return Date.from(
                 LocalDateTime.now()
                         .plusMinutes(5)
